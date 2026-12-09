@@ -1,0 +1,20 @@
+/* Donate for Cats | source-preserving responsive implementation */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { margin: 0; padding: 0; scroll-behavior: auto; }
+body { margin: 0; padding: 0; width: 100%; min-width: 280px; overflow-x: hidden; background: #FFE0C0; }
+main, section { display: block; width: 100%; }
+.artboard { position: relative; width: 100%; line-height: 0; overflow: hidden; }
+.artboard picture, .artboard img { display: block; width: 100%; height: auto; }
+.artboard img { object-fit: contain; border: 0; user-select: none; -webkit-user-drag: none; }
+.amount-link { position: absolute; display: block; border: 0; border-radius: 28%; background: transparent; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.amount-link:focus-visible { outline: 3px solid #1456bb; outline-offset: 2px; }
+/* Desktop donation artwork: 1512 × 982 (original Figma viewBox). */
+.amount-link.desktop { display: block; }
+.amount-link.mobile { display: none; }
+/* Each clickable region corresponds exactly to the orange price tile in the provided SVG. */
+@media (max-width: 900px) {
+ .amount-link.desktop { display: none; }
+ .amount-link.mobile { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
